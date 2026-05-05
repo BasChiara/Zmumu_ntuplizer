@@ -1,0 +1,39 @@
+# this is a comment
+drop *
+
+#keep event info
+keep run*
+keep event*
+keep luminosityBlock*
+keep Flag*
+
+keep HLT_IsoMu24
+keep HLT_IsoTkMu24
+keep HLT_IsoMu27
+keep HLT_Mu17_TrkIsoVVL_Mu8_TrkIsoVVL_DZ_Mass3p8
+
+keep Pileup_nTrueInt*
+keep genWeight*
+keep fixedGridRhoFastjetAll
+keep Generator*
+keep btagWeight_DeepCSVB*
+keep LHE_Vpt*
+keep LHE_Njets*
+keep *LHEScale*
+keep *LHEPdf*
+keep nPSWeight
+keep PSWeight*
+keep *GenPart*
+
+
+#keep objects
+keep MET_p*
+keep PuppiMET_p*
+keep Muon*
+keep Electron*
+keep Tau*
+keep Jet*
+keep PV_*
+keep TrigObj*
+
+keep L1PreFiringWeight*

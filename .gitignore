@@ -1,0 +1,28 @@
+#cache
+*__pycache__*
+*.pyc
+
+# HTCondor
+*.sub
+FarmLocalNtuple*
+
+# log files
+*.log
+*.out
+
+# temporary files
+*.tmp
+*.temp
+*.swp
+*.swo
+*.bak
+*.orig
+
+# root files
+*.root
+
+# plots
+*.png
+*.pdf
+*.svg
+*.eps

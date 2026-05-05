@@ -1,0 +1,40 @@
+# this is a comment
+drop *
+
+#keep event info
+keep run*
+keep event*
+keep luminosityBlock*
+keep genWeight*
+keep fixedGridRhoFastjetAll
+keep Generator*
+
+#keep nanoAOD content
+keep Pileup_nTrueInt
+keep MET_p*
+keep PuppiMET_p*
+
+keep HLT_IsoMu24
+#keep HLT_IsoTkMu24
+keep HLT_IsoMu27
+keep HLT_Mu17_TrkIsoVVL_Mu8_TrkIsoVVL_DZ_Mass3p8
+
+keep *LHEScale*
+keep *LHEPdf*
+keep nPSWeight
+keep PSWeight
+
+#keep custom variables
+keep mu1*
+keep mu2*
+keep mumu*
+keep j_*
+keep nj
+#keep tau_*
+#keep ntau
+keep *GenCand*
+keep Gen*
+
+#keep puWeight*
+
+keep L1PreFiringWeight*
