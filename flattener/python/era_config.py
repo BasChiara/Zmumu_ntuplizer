@@ -16,4 +16,9 @@ def getEraConfiguration(era,isData):
 
     return globalTag
 
-
+cmssw=os.environ['CMSSW_BASE']
+selection_mc = "--cut (HLT_IsoMu24||HLT_IsoMu27)"
+selection_data = " ".join([
+    selection_mc,
+    f"--json {cmssw}/src/Zmumu_ntuplizer/flattener/data/Cert_314472-325175_13TeV_Legacy2018_Collisions18_JSON.txt"
+])

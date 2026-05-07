@@ -25,11 +25,10 @@ keep nPSWeight
 keep PSWeight
 
 #keep custom variables
-keep mu1*
-keep mu2*
-keep mumu*
+keep nMu
+keep mu*
 keep j_*
-keep nj
+keep nJ
 #keep tau_*
 #keep ntau
 keep *GenCand*

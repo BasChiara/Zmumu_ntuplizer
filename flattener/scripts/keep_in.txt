@@ -8,7 +8,7 @@ keep luminosityBlock*
 keep Flag*
 
 keep HLT_IsoMu24
-keep HLT_IsoTkMu24
+#keep HLT_IsoTkMu24
 keep HLT_IsoMu27
 keep HLT_Mu17_TrkIsoVVL_Mu8_TrkIsoVVL_DZ_Mass3p8
 

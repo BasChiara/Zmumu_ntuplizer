@@ -32,48 +32,26 @@ class Analysis(Module):
 
 	# declare branches
         # muons
-        self.out.branch("mu1_pt",            "F")
-        self.out.branch("mu1_eta",           "F")
-        self.out.branch("mu1_phi",           "F")
-        self.out.branch("mu1_dxy",           "F")
-        self.out.branch("mu1_dz",            "F")
-        self.out.branch("mu1_charge",        "F")
-        self.out.branch("mu1_tightId",       "I")
-        self.out.branch("mu1_iso",           "F")
-        self.out.branch("mu2_pt",            "F")
-        self.out.branch("mu2_eta",           "F")
-        self.out.branch("mu2_phi",           "F")
-        self.out.branch("mu2_dxy",           "F")
-        self.out.branch("mu2_dz",            "F")
-        self.out.branch("mu2_charge",        "F")
-        self.out.branch("mu2_tightId",       "I")
-        self.out.branch("mu2_iso",           "F")
+        self.out.branch("nMu",              "I")
+        self.out.branch("mu_pt",            "F",  lenVar = "nMu")
+        self.out.branch("mu_eta",           "F",  lenVar = "nMu")
+        self.out.branch("mu_phi",           "F",  lenVar = "nMu")
+        self.out.branch("mu_dxy",           "F",  lenVar = "nMu")
+        self.out.branch("mu_dz",            "F",  lenVar = "nMu")
+        self.out.branch("mu_charge",        "F",  lenVar = "nMu")
+        self.out.branch("mu_tightId",       "I",  lenVar = "nMu")
+        self.out.branch("mu_iso",           "F",  lenVar = "nMu")
 
         # jets
-        self.out.branch("nj",               "I")
-        self.out.branch("j_pt",             "F",  lenVar = "nj")
-        self.out.branch("j_eta",            "F",  lenVar = "nj")
-        self.out.branch("j_phi",            "F",  lenVar = "nj")
-        self.out.branch("j_m",              "F",  lenVar = "nj")
-        self.out.branch("j_puid",           "I",  lenVar = "nj")
-        self.out.branch("j_jetid",          "I",  lenVar = "nj")
-        self.out.branch("j_ParTRawB",       "F",  lenVar = "nj")
-        self.out.branch("j_ParTRawC",       "F",  lenVar = "nj")
-        self.out.branch("j_ParTRawOther",         "F",  lenVar = "nj")
-        self.out.branch("j_ParTRawSingletau",         "F",  lenVar = "nj")
-        self.out.branch("j_ParTRawTauhtaue",         "F",  lenVar = "nj")
-        self.out.branch("j_ParTRawTauhtauh",         "F",  lenVar = "nj")
-        self.out.branch("j_ParTRawTauhtaumu",         "F",  lenVar = "nj")
-        self.out.branch("j_deepflavB", "F",  lenVar = "nj")
-        self.out.branch("j_hadronFlavour", "I",  lenVar = "nj")
-
-        # Z->mumu
-        self.out.branch("mumu_pt",              "F")
-        self.out.branch("mumu_eta",             "F")
-        self.out.branch("mumu_phi",             "F")
-        self.out.branch("mumu_charge",          "F")
-        self.out.branch("mumu_mass",            "F")
-        self.out.branch("mumu_dz",              "F")
+        self.out.branch("nJ",                       "I")
+        self.out.branch("j_pt",                     "F",  lenVar = "nJ")
+        self.out.branch("j_eta",                    "F",  lenVar = "nJ")
+        self.out.branch("j_phi",                    "F",  lenVar = "nJ")
+        self.out.branch("j_m",                      "F",  lenVar = "nJ")
+        self.out.branch("j_puid",                   "I",  lenVar = "nJ")
+        self.out.branch("j_jetid",                  "I",  lenVar = "nJ")
+        self.out.branch("j_deepflavB",              "F",  lenVar = "nJ")
+        self.out.branch("j_hadronFlavour",          "I",  lenVar = "nJ")
 
 
         # gen particles
@@ -82,9 +60,7 @@ class Analysis(Module):
         self.out.branch("GenCand_pt",            "F",  lenVar = "nGenCand")
         self.out.branch("GenCand_eta",           "F",  lenVar = "nGenCand")
         self.out.branch("GenCand_phi",           "F",  lenVar = "nGenCand")
-        self.out.branch("Gen_Z_idx",             "I")
-        self.out.branch("Gen_Z_mu1_idx",         "I")
-        self.out.branch("Gen_Z_mu2_idx",         "I")
+
 
     def endFile(self, inputFile, outputFile, inputTree, wrappedOutputTree):
         pass
@@ -195,25 +171,8 @@ class Analysis(Module):
         self.selectTaus(event, tauSel)
         self.selectAK4Jets(event)
 
-        # combine OS muons
-        if len(event.selectedMuons)<2: return False
-        MuMu_pairs = []
-        MuMu_dz = []
-        MuMu_idxs = []
-        for i1, mu1 in enumerate(event.selectedMuons):
-            for i2, mu2 in enumerate(event.selectedMuons):
-                if i2<=i1: continue
-                if mu1.charge*mu2.charge>0: continue
-
-                MuMu_pairs.append( mu1.p4() + mu2.p4() )
-                MuMu_dz.append( abs(mu1.dz - mu2.dz) )
-                MuMu_idxs.append( (i1, i2) )
-        if len(MuMu_pairs)==0: return False
-        # keep only the pair with smallest dz
-        best_idx = MuMu_dz.index(min(MuMu_dz))
-        event.selectedMuons = [ event.selectedMuons[MuMu_idxs[best_idx][0]], event.selectedMuons[MuMu_idxs[best_idx][1]] ]
-        MuMu_p4 = MuMu_pairs[best_idx]
-        MuMu_dz = MuMu_dz[best_idx]
+        if len(event.selectedMuons)<2: 
+            return False
 
 	# select gen particles in simulation
         if self.isMC:
@@ -231,7 +190,7 @@ class Analysis(Module):
         if self.isMC:
             # skim gen particles 
             for genidx, genp in enumerate(event.selectedGenParticles):
-                #print(" ", genidx," pdgID ", genp.pdgId, " status ", genp.status, "motherID", event.selectedGenParticles[genp.genPartIdxMother].pdgId if genp.genPartIdxMother>=0 else "None")
+                
                 if (abs(genp.pdgId)==23 or abs(genp.pdgId)==22 or abs(genp.pdgId)==13):
                     event.genCand.append(genp)
                     event.genIdx.append(genidx)
@@ -282,34 +241,18 @@ class Analysis(Module):
 	################################################
 
 	# lepton branches
-        self.out.fillBranch("mu1_pt",             event.selectedMuons[0].pt)
-        self.out.fillBranch("mu1_eta",            event.selectedMuons[0].eta)
-        self.out.fillBranch("mu1_phi",            event.selectedMuons[0].phi)
-        self.out.fillBranch("mu1_dxy",            event.selectedMuons[0].dxy)
-        self.out.fillBranch("mu1_dz",             event.selectedMuons[0].dz)
-        self.out.fillBranch("mu1_charge",         event.selectedMuons[0].charge)
-        self.out.fillBranch("mu1_tightId",        event.selectedMuons[0].tightId)
-        self.out.fillBranch("mu1_iso",            event.selectedMuons[0].pfRelIso04_all)
-
-        self.out.fillBranch("mu2_pt",             event.selectedMuons[1].pt)
-        self.out.fillBranch("mu2_eta",            event.selectedMuons[1].eta)
-        self.out.fillBranch("mu2_phi",            event.selectedMuons[1].phi)
-        self.out.fillBranch("mu2_dxy",            event.selectedMuons[1].dxy)
-        self.out.fillBranch("mu2_dz",             event.selectedMuons[1].dz)
-        self.out.fillBranch("mu2_charge",         event.selectedMuons[1].charge)
-        self.out.fillBranch("mu2_tightId",        event.selectedMuons[1].tightId)
-        self.out.fillBranch("mu2_iso",            event.selectedMuons[1].pfRelIso04_all)
-
-    # mumu branches
-        self.out.fillBranch("mumu_pt",            MuMu_p4.Pt())
-        self.out.fillBranch("mumu_eta",           MuMu_p4.Eta())
-        self.out.fillBranch("mumu_phi",           MuMu_p4.Phi())
-        self.out.fillBranch("mumu_charge",        event.selectedMuons[0].charge + event.selectedMuons[1].charge)
-        self.out.fillBranch("mumu_mass",          MuMu_p4.M())
-        self.out.fillBranch("mumu_dz",            MuMu_dz)
+        self.out.fillBranch("nMu",               len(event.selectedMuons))
+        self.out.fillBranch("mu_pt",             [muon.pt for muon in event.selectedMuons])
+        self.out.fillBranch("mu_eta",            [muon.eta for muon in event.selectedMuons])
+        self.out.fillBranch("mu_phi",            [muon.phi for muon in event.selectedMuons])
+        self.out.fillBranch("mu_dxy",            [muon.dxy for muon in event.selectedMuons])
+        self.out.fillBranch("mu_dz",             [muon.dz for muon in event.selectedMuons])
+        self.out.fillBranch("mu_charge",         [muon.charge for muon in event.selectedMuons])
+        self.out.fillBranch("mu_tightId",        [muon.tightId for muon in event.selectedMuons])
+        self.out.fillBranch("mu_iso",            [muon.pfRelIso04_all for muon in event.selectedMuons])
 
 	# jet branches
-        self.out.fillBranch("nj" ,             len(event.selectedAK4Jets))
+        self.out.fillBranch("nJ" ,             len(event.selectedAK4Jets))
         self.out.fillBranch("j_pt",            jet_pt)
         self.out.fillBranch("j_eta",           jet_eta)
         self.out.fillBranch("j_phi",           jet_phi)
@@ -327,9 +270,6 @@ class Analysis(Module):
             self.out.fillBranch("GenCand_pt" ,        gen_pt)
             self.out.fillBranch("GenCand_eta" ,       gen_eta)
             self.out.fillBranch("GenCand_phi" ,       gen_phi)
-            self.out.fillBranch("Gen_Z_idx",          gen_Zmm_idx)
-            self.out.fillBranch("Gen_Z_mu1_idx",      gen_Zmm_muidxs[-1][0]) #FIXME tremendo
-            self.out.fillBranch("Gen_Z_mu2_idx",      gen_Zmm_muidxs[-1][1])
 
         return True
 
